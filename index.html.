@@ -1,1 +1,158 @@
 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAXimum VPN</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:24px 18px;
+ background:#080F1D;color:white;
+ font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;
+}
+header{display:flex;align-items:center;gap:12px;margin-bottom:32px}
+.logo{
+ width:48px;height:48px;border-radius:15px;
+ background:#153968;display:grid;place-items:center;
+ font-size:26px;
+}
+h1{font-size:23px;margin:0}
+.sub{color:#8299B8;font-size:12px;margin-top:5px}
+.hero{
+ background:linear-gradient(140deg,#173C70,#101E35);
+ border:1px solid #244B7B;border-radius:22px;
+ padding:25px 20px;margin-bottom:25px;
+}
+.hero .shield{font-size:38px}
+.hero h2{font-size:25px;margin:15px 0 8px}
+p{color:#A4B5CC;line-height:1.5}
+.section-title{font-size:19px;margin:25px 0 15px}
+.plan{
+ background:#111E31;border:1px solid #243750;
+ border-radius:17px;padding:17px;margin-bottom:12px;
+ display:flex;justify-content:space-between;align-items:center;
+ cursor:pointer;
+}
+.plan.selected{border:2px solid #388CF5;background:#142A48}
+.plan b{font-size:16px}
+.plan small{display:block;color:#8299B8;margin-top:5px}
+.price{color:#70B2FF;font-weight:bold}
+button{
+ width:100%;border:0;border-radius:15px;
+ background:#2679E8;color:white;padding:17px;
+ font-size:16px;font-weight:700;margin-top:12px;
+}
+.nav{display:flex;gap:8px;margin-top:30px}
+.nav button{background:#14243A;color:#9DB4D1;font-size:13px;padding:14px 5px}
+.nav button.active{background:#214D80;color:white}
+.panel{display:none}
+.panel.active{display:block}
+.notice{font-size:12px;color:#7187A3;text-align:center;margin-top:22px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">🛡️</div>
+ <div>
+  <h1>MAXimum VPN</h1>
+  <div class="sub">YOUR PRIVACY. YOUR FREEDOM.</div>
+ </div>
+</header>
+
+<div id="home" class="panel active">
+ <div class="hero">
+  <div class="shield">🔐</div>
+  <h2>Добро пожаловать!</h2>
+  <p>Твоя подписка и управление VPN — в одном месте.</p>
+ </div>
+
+ <h3 class="section-title">Выбери свой тариф</h3>
+
+ <div class="plan selected" onclick="choose(this,'1 месяц')">
+  <div><b>1 месяц</b><small>30 дней</small></div>
+  <span class="price">Скоро</span>
+ </div>
+ <div class="plan" onclick="choose(this,'3 месяца')">
+  <div><b>3 месяца</b><small>90 дней</small></div>
+  <span class="price">Скоро</span>
+ </div>
+ <div class="plan" onclick="choose(this,'6 месяцев')">
+  <div><b>6 месяцев</b><small>180 дней</small></div>
+  <span class="price">Скоро</span>
+ </div>
+
+ <button onclick="buy()">Выбрать подписку</button>
+</div>
+
+<div id="profile" class="panel">
+ <div class="hero">
+  <div class="shield">👤</div>
+  <h2>Мой профиль</h2>
+  <p id="user">Добро пожаловать в MAXimum VPN!</p>
+ </div>
+ <h3 class="section-title">Моя подписка</h3>
+ <div class="plan"><b>Статус</b><span class="price">Не активна</span></div>
+ <div class="plan"><b>Тариф</b><span>Пока нет</span></div>
+</div>
+
+<div id="orders" class="panel">
+ <div class="hero">
+  <div class="shield">📋</div>
+  <h2>Мои покупки</h2>
+  <p>Здесь будет отображаться история твоих заказов.</p>
+ </div>
+</div>
+
+<div id="support" class="panel">
+ <div class="hero">
+  <div class="shield">🎧</div>
+  <h2>Поддержка</h2>
+  <p>Возникли вопросы? Напиши нашей службе поддержки.</p>
+ </div>
+ <button onclick="alert('Контакт поддержки добавим позже')">Написать в поддержку</button>
+</div>
+
+<div class="nav">
+ <button class="active" onclick="tab('home',this)">Главная</button>
+ <button onclick="tab('profile',this)">Профиль</button>
+ <button onclick="tab('orders',this)">Покупки</button>
+ <button onclick="tab('support',this)">Помощь</button>
+</div>
+
+<div class="notice">MAXimum VPN © 2026<br>Демонстрационная версия</div>
+
+<script>
+let selected='1 месяц';
+
+function choose(el,name){
+ document.querySelectorAll('.plan').forEach(x=>x.classList.remove('selected'));
+ el.classList.add('selected');
+ selected=name;
+}
+
+function buy(){
+ alert('Выбран тариф: '+selected+'. Скоро подключим оплату!');
+}
+
+function tab(id,button){
+ document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));
+ button.classList.add('active');
+}
+
+if(window.Telegram && window.Telegram.WebApp){
+ Telegram.WebApp.ready();
+ Telegram.WebApp.expand();
+ if(Telegram.WebApp.initDataUnsafe.user){
+  document.getElementById('user').textContent=
+  'Привет, '+Telegram.WebApp.initDataUnsafe.user.first_name+'!';
+ }
+}
+</script>
+</body>
+</html>
+
